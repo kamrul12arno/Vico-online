@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সোশ্যাল বুস্ট - সোশ্যাল মিডিয়া সার্ভিস</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8a2be2;
+            --secondary: #9370db;
+            --accent: #ff1493;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --glow: 0 0 15px rgba(138, 43, 226, 0.7);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* গ্লো অ্যানিমেশন */
+        @keyframes glow-pulse {
+            0% { box-shadow: var(--glow), 0 0 0 rgba(255, 20, 147, 0.7); }
+            50% { box-shadow: var(--glow), 0 0 20px rgba(255, 20, 147, 0.7); }
+            100% { box-shadow: var(--glow), 0 0 0 rgba(255, 20, 147, 0.7); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,20,147,0.3) 0%, rgba(255,20,147,0) 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .glow-1 { top: -50px; left: -50px; animation-delay: 0s; }
+        .glow-2 { bottom: -30px; right: -30px; animation-delay: 2s; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(90deg, #ff8a00, #e52e71, #8a2be2, #4b6cb7);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow 8s ease infinite;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        nav {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links li {
+            margin: 0 15px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(138, 43, 226, 0.1), transparent);
+            transition: 0.5s;
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(138, 43, 226, 0.1);
+        }
+        
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            animation: glow-pulse 3s infinite;
+        }
+        
+        .service-name {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-name i {
+            margin-right: 15px;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        .package-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .package-table th, .package-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .package-table th {
+            background-color: rgba(138, 43, 226, 0.1);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .package-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .package-table tr:hover {
+            background-color: rgba(138, 43, 226, 0.03);
+        }
+        
+        .package-radio {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .buy-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(138, 43, 226, 0.3);
+            font-size: 1rem;
+        }
+        
+        .buy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .promo-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #ff8a00);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+        
+        /* ডিপোজিট সিস্টেম */
+        .deposit-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(138, 43, 226, 0.5);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+            animation: glow-pulse 2s infinite;
+        }
+        
+        .deposit-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .deposit-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .deposit-box {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+            animation: depositOpen 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+        
+        @keyframes depositOpen {
+            from { transform: scale(0.8) translateY(50px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        
+        .close-deposit {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+        
+        .close-deposit:hover {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+        
+        .deposit-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+            position: relative;
+        }
+        
+        .deposit-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 10px auto;
+            border-radius: 3px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: rgba(138, 43, 226, 0.03);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(138, 43, 226, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .payment-info {
+            background-color: rgba(138, 43, 226, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .payment-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .payment-info i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-link i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* অর্ডার মডাল */
+        .order-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .order-box {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+            animation: depositOpen 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+        
+        .close-order {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+        
+        .close-order:hover {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+        
+        .order-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+            position: relative;
+        }
+        
+        .order-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 10px auto;
+            border-radius: 3px;
+        }
+        
+        .selected-service {
+            background-color: rgba(138, 43, 226, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .selected-service h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .selected-service p {
+            margin-bottom: 5px;
+        }
+        
+        .selected-service .price {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .order-form .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .order-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .order-form input, .order-form textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .order-form textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .total-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--primary);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,20,147,0.2) 0%, rgba(255,20,147,0) 70%);
+            border-radius: 50%;
+        }
+        
+        .footer-glow-1 { top: -100px; left: -100px; }
+        .footer-glow-2 { bottom: -50px; right: -50px; }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        
+        .footer-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links li {
+                margin: 5px 8px;
+            }
+            
+            .nav-links a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .deposit-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .service-name {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-glow glow-1"></div>
+        <div class="header-glow glow-2"></div>
+        <div class="container">
+            <div class="logo">সোশ্যাল বুস্ট</div>
+            <div class="tagline">আপনার সোশ্যাল মিডিয়া প্রেজেন্স বৃদ্ধি করুন</div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#social-media">সোশ্যাল মিডিয়া সার্ভিস</a></li>
+                <li><a href="#job-services">জব সার্ভিস</a></li>
+                <li><a href="#how-to-order">কিভাবে অর্ডার করবেন</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <section id="social-media">
+            <h2 class="section-title">সোশ্যাল মিডিয়া সার্ভিস</h2>
+            
+            <div class="services-container">
+                <!-- ফেসবুক ফলোয়ার -->
+                <div class="service-card">
+                    <h3 class="service-name"><i class="fab fa-facebook"></i> ফেসবুক ফলোয়ার</h3>
+                    <table class="package-table">
+                        <thead>
+                            <tr>
+                                <th>প্যাকেজ</th>
+                                <th>পরিমাণ</th>
+                                <th>দাম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="radio" name="facebook" class="package-radio" data-service="ফেসবুক ফলোয়ার" data-amount="100" data-price="5"></td>
+                                <td>১০০ ফলোয়ার</td>
+                                <td>৫ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="facebook" class="package-radio" data-service="ফেসবুক ফলোয়ার" data-amount="500" data-price="15"></td>
+                                <td>৫০০ ফলোয়ার</td>
+                                <td>১৫ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="facebook" class="package-radio" data-service="ফেসবুক ফলোয়ার" data-amount="1000" data-price="30"></td>
+                                <td>১০০০ ফলোয়ার</td>
+                                <td>৩০ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="facebook" class="package-radio" data-service="ফেসবুক ফলোয়ার" data-amount="2000" data-price="50"></td>
+                                <td>২০০০ ফলোয়ার</td>
+                                <td>৫০ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="facebook" class="package-radio" data-service="ফেসবুক ফলোয়ার" data-amount="5000" data-price="120"></td>
+                                <td>৫০০০ ফলোয়ার</td>
+                                <td>১২০ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="facebook" class="package-radio" data-service="ফেসবুক ফলোয়ার" data-amount="10000" data-price="200"></td>
+                                <td>১০,০০০ ফলোয়ার</td>
+                                <td>২০০ টাকা</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="buy-btn" data-service="ফেসবুক ফলোয়ার">অর্ডার করুন</button>
+                </div>
+                
+                <!-- ইউটিউব সাবস্ক্রাইবার -->
+                <div class="service-card">
+                    <h3 class="service-name"><i class="fab fa-youtube"></i> ইউটিউব সাবস্ক্রাইবার</h3>
+                    <table class="package-table">
+                        <thead>
+                            <tr>
+                                <th>প্যাকেজ</th>
+                                <th>পরিমাণ</th>
+                                <th>দাম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="radio" name="youtube-sub" class="package-radio" data-service="ইউটিউব সাবস্ক্রাইবার" data-amount="100" data-price="7"></td>
+                                <td>১০০ সাবস্ক্রাইবার</td>
+                                <td>৭ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="youtube-sub" class="package-radio" data-service="ইউটিউব সাবস্ক্রাইবার" data-amount="500" data-price="25"></td>
+                                <td>৫০০ সাবস্ক্রাইবার</td>
+                                <td>২৫ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="youtube-sub" class="package-radio" data-service="ইউটিউব সাবস্ক্রাইবার" data-amount="1000" data-price="40"></td>
+                                <td>১০০০ সাবস্ক্রাইবার</td>
+                                <td>৪০ টাকা</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="buy-btn" data-service="ইউটিউব সাবস্ক্রাইবার">অর্ডার করুন</button>
+                </div>
+                
+                <!-- ইউটিউব ভিউ -->
+                <div class="service-card">
+                    <h3 class="service-name"><i class="fas fa-eye"></i> ইউটিউব ভিউ</h3>
+                    <table class="package-table">
+                        <thead>
+                            <tr>
+                                <th>প্যাকেজ</th>
+                                <th>পরিমাণ</th>
+                                <th>দাম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="radio" name="youtube-view" class="package-radio" data-service="ইউটিউব ভিউ" data-amount="1000" data-price="10"></td>
+                                <td>১০০০ ভিউ</td>
+                                <td>১০ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="youtube-view" class="package-radio" data-service="ইউটিউব ভিউ" data-amount="5000" data-price="40"></td>
+                                <td>৫০০০ ভিউ</td>
+                                <td>৪০ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="youtube-view" class="package-radio" data-service="ইউটিউব ভিউ" data-amount="10000" data-price="75"></td>
+                                <td>১০,০০০ ভিউ</td>
+                                <td>৭৫ টাকা</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="buy-btn" data-service="ইউটিউব ভিউ">অর্ডার করুন</button>
+                </div>
+                
+                <!-- ইনস্টাগ্রাম ফলোয়ার -->
+                <div class="service-card">
+                    <h3 class="service-name"><i class="fab fa-instagram"></i> ইনস্টাগ্রাম ফলোয়ার</h3>
+                    <table class="package-table">
+                        <thead>
+                            <tr>
+                                <th>প্যাকেজ</th>
+                                <th>পরিমাণ</th>
+                                <th>দাম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="radio" name="instagram" class="package-radio" data-service="ইনস্টাগ্রাম ফলোয়ার" data-amount="100" data-price="7"></td>
+                                <td>১০০ ফলোয়ার</td>
+                                <td>৭ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="instagram" class="package-radio" data-service="ইনস্টাগ্রাম ফলোয়ার" data-amount="500" data-price="25"></td>
+                                <td>৫০০ ফলোয়ার</td>
+                                <td>২৫ টাকা</td>
+                            </tr>
+                            <tr>
+                                <td><input type="radio" name="instagram" class="package-radio" data-service="ইনস্টাগ্রাম ফলোয়ার" data-amount="1000" data-price="30"></td>
+                                <td>১০০০ ফলোয়ার</td>
+                                <td>৩০ টাকা</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="buy-btn" data-service="ইনস্টাগ্রাম ফলোয়ার">অর্ডার করুন</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="job-services" style="margin-top: 60px;">
+            <h2 class="section-title">জব সার্ভিস</h2>
+            
+            <div class="services-container">
+                <!-- রেজুমে তৈরি -->
+                <div class="service-card">
+                    <h3 class="service-name"><i class="fas fa-file-alt"></i> রেজুমে তৈরি</h3>
+                    <table class="package-table">
+                        <thead>
+                            <tr>
+                                <th>প্যাকেজ</th>
+                                <th>সার্ভিস</th>
+                                <th>দাম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="radio" name="resume" class="package-radio" data-service="রেজুমে তৈরি" data-amount="1" data-price="200"></td>
+                                <td>১টি রেজুমে</td>
+                                <td>২০০ - ৫০০ টাকা</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="buy-btn" data-service="রেজুমে তৈরি">অর্ডার করুন</button>
+                </div>
+                
+                <!-- কভার লেটার তৈরি -->
+                <div class="service-card">
+                    <h3 class="service-name"><i class="fas fa-envelope-open-text"></i> কভার লেটার তৈরি</h3>
+                    <table class="package-table">
+                        <thead>
+                            <tr>
+                                <th>প্যাকেজ</th>
+                                <th>সার্ভিস</th>
+                                <th>দাম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="radio" name="cover-letter" class="package-radio" data-service="কভার লেটার তৈরি" data-amount="1" data-price="150"></td>
+                                <td>১টি কভার লেটার</td>
+                                <td>১৫০ - ৩০০ টাকা</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="buy-btn" data-service="কভার লেটার তৈরি">অর্ডার করুন</button>
+                </div>
+                
+                <!-- জব সার্চিং সাপোর্ট -->
+                <div class="service-card">
+                    <h3 class="service-name"><i class="fas fa-search"></i> জব সার্চিং সাপোর্ট</h3>
+                    <table class="package-table">
+                        <thead>
+                            <tr>
+                                <th>প্যাকেজ</th>
+                                <th>সার্ভিস</th>
+                                <th>দাম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="radio" name="job-search" class="package-radio" data-service="জব সার্চিং সাপোর্ট" data-amount="1" data-price="500"></td>
+                                <td>১ মাস</td>
+                                <td>৫০০ - ১০০০ টাকা</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="buy-btn" data-service="জব সার্চিং সাপোর্ট">অর্ডার করুন</button>
+                </div>
+                
+                <!-- অনলাইন জব আবেদন -->
+                <div class="service-card">
+                    <h3 class="service-name"><i class="fas fa-laptop"></i> অনলাইন জব আবেদন</h3>
+                    <table class="package-table">
+                        <thead>
+                            <tr>
+                                <th>প্যাকেজ</th>
+                                <th>সার্ভিস</th>
+                                <th>দাম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="radio" name="job-apply" class="package-radio" data-service="অনলাইন জব আবেদন" data-amount="1" data-price="100"></td>
+                                <td>প্রতি আবেদন</td>
+                                <td>১০০ - ২০০ টাকা</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="buy-btn" data-service="অনলাইন জব আবেদন">অর্ডার করুন</button>
+                </div>
+                
+                <!-- ইন্টারভিউ প্রস্তুতি -->
+                <div class="service-card">
+                    <h3 class="service-name"><i class="fas fa-user-tie"></i> ইন্টারভিউ প্রস্তুতি</h3>
+                    <table class="package-table">
+                        <thead>
+                            <tr>
+                                <th>প্যাকেজ</th>
+                                <th>সার্ভিস</th>
+                                <th>দাম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="radio" name="interview" class="package-radio" data-service="ইন্টারভিউ প্রস্তুতি" data-amount="1" data-price="500"></td>
+                                <td>সেশন</td>
+                                <td>৫০০ - ৮০০ টাকা</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="buy-btn" data-service="ইন্টারভিউ প্রস্তুতি">অর্ডার করুন</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="how-to-order" style="margin-top: 60px;">
+            <h2 class="section-title">কিভাবে অর্ডার করবেন</h2>
+            
+            <div class="service-card" style="max-width: 800px; margin: 0 auto;">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">অর্ডার প্রক্রিয়া</h3>
+                <ol style="padding-left: 20px; margin-bottom: 20px;">
+                    <li style="margin-bottom: 10px;">প্রথমে আপনার পছন্দের সার্ভিস ও প্যাকেজ সিলেক্ট করুন</li>
+                    <li style="margin-bottom: 10px;">"অর্ডার করুন" বাটনে ক্লিক করে ফর্ম পূরণ করুন</li>
+                    <li style="margin-bottom: 10px;">ডিপোজিট বাটনে ক্লিক করে আপনার অ্যাকাউন্টে টাকা যোগ করুন</li>
+                    <li style="margin-bottom: 10px;">WhatsApp (+8801339221633) এ ট্রানজেকশন আইডি পাঠান</li>
+                    <li style="margin-bottom: 10px;">আমরা ২৪ ঘন্টার মধ্যে আপনার অর্ডার সম্পন্ন করব</li>
+                </ol>
+                
+                <div class="payment-info">
+                    <p><i class="fas fa-phone-alt"></i> <strong>WhatsApp নম্বর:</strong> +8801339221633</p>
+                    <p><i class="fas fa-money-bill-wave"></i> <strong>পেমেন্ট নম্বর:</strong> +8801339221633 (bKash/Nagad/Rocket)</p>
+                    <p><i class="fas fa-info-circle"></i> টাকা পাঠানোর পর অবশ্যই WhatsApp এ মেসেজ দিবেন</p>
+                    <a href="https://wa.me/8801339221633" class="whatsapp-link" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp এ মেসেজ করুন
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- ডিপোজিট বাটন -->
+    <button class="deposit-btn" id="depositBtn">
+        <i class="fas fa-wallet"></i>
+    </button>
+    
+    <!-- ডিপোজিট পপআপ -->
+    <div class="deposit-container" id="depositContainer">
+        <div class="deposit-box">
+            <button class="close-deposit" id="closeDeposit">&times;</button>
+            <h3 class="deposit-title">অ্যাকাউন্টে টাকা যোগ করুন</h3>
+            
+            <form id="depositForm">
+                <div class="form-group">
+                    <label for="amount">টাকার পরিমাণ</label>
+                    <input type="number" id="depositAmount" class="form-control" placeholder="যত টাকা ডিপোজিট করতে চান" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="method">পেমেন্ট মেথড</label>
+                    <select id="method" class="form-control" required>
+                        <option value="">পেমেন্ট মেথড সিলেক্ট করুন</option>
+                        <option value="bkash">bKash</option>
+                        <option value="nagad">Nagad</option>
+                        <option value="rocket">Rocket</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sender">আপনার মোবাইল নম্বর</label>
+                    <input type="text" id="sender" class="form-control" placeholder="যে নম্বর থেকে টাকা পাঠাবেন" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="trxid">ট্রানজেকশন আইডি</label>
+                    <input type="text" id="trxid" class="form-control" placeholder="ট্রানজেকশন আইডি দিন" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">ডিপোজিট কনফার্ম করুন</button>
+            </form>
+            
+            <div class="payment-info">
+                <p><i class="fas fa-info-circle"></i> <strong>পেমেন্ট নম্বর:</strong> +8801339221633 (bKash/Nagad/Rocket)</p>
+                <p><i class="fas fa-exclamation-circle"></i> টাকা পাঠানোর পর অবশ্যই WhatsApp এ মেসেজ দিবেন</p>
+                <a href="https://wa.me/8801339221633" class="whatsapp-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp এ কনফার্ম করুন
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- অর্ডার মডাল -->
+    <div class="order-modal" id="orderModal">
+        <div class="order-box">
+            <button class="close-order" id="closeOrder">&times;</button>
+            <h3 class="order-title">অর্ডার ফর্ম</h3>
+            
+            <div class="selected-service" id="selectedServiceInfo">
+                <h4 id="serviceName">সার্ভিস: ফেসবুক ফলোয়ার</h4>
+                <p id="packageAmount">পরিমাণ: ১০০০ ফলোয়ার</p>
+                <p class="price" id="packagePrice">দাম: ৩০ টাকা</p>
+            </div>
+            
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="customerName">আপনার নাম</label>
+                    <input type="text" id="customerName" required placeholder="আপনার পুরো নাম">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">মোবাইল নম্বর</label>
+                    <input type="text" id="customerPhone" required placeholder="আপনার মোবাইল নম্বর">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerLink">লিংক/ডিটেইলস</label>
+                    <textarea id="customerLink" required placeholder="যে লিংকে ফলোয়ার/ভিউ/সার্ভিস চান"></textarea>
+                </div>
+                
+                <div class="total-price">
+                    মোট দাম: <span id="totalPrice">৩০</span> টাকা
+                </div>
+                
+                <button type="submit" class="submit-btn">অর্ডার কনফার্ম করুন</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer id="contact">
+        <div class="footer-glow footer-glow-1"></div>
+        <div class="footer-glow footer-glow-2"></div>
+        <div class="container">
+            <h3 style="font-size: 1.8rem; margin-bottom: 15px;">সোশ্যাল বুস্ট</h3>
+            <p>সোশ্যাল মিডিয়া বৃদ্ধি ও প্রফেশনাল জব সার্ভিস</p>
+            
+            <div class="footer-links">
+                <a href="#social-media">সোশ্যাল মিডিয়া সার্ভিস</a>
+                <a href="#job-services">জব সার্ভিস</a>
+                <a href="#how-to-order">অর্ডার করবেন কিভাবে</a>
+                <a href="https://wa.me/8801339221633" target="_blank">যোগাযোগ</a>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://wa.me/8801339221633" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 সোশ্যাল বুস্ট. সকল অধিকার সংরক্ষিত।
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // ডিপোজিট সিস্টেম
+        const depositBtn = document.getElementById('depositBtn');
+        const depositContainer = document.getElementById('depositContainer');
+        const closeDeposit = document.getElementById('closeDeposit');
+        const depositForm = document.getElementById('depositForm');
+        
+        depositBtn.addEventListener('click', () => {
+            depositContainer.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeDeposit.addEventListener('click', () => {
+            depositContainer.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        depositForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // ফর্ম ডেটা সংগ্রহ
+            const amount = document.getElementById('depositAmount').value;
+            const method = document.getElementById('method').value;
+            const sender = document.getElementById('sender').value;
+            const trxid = document.getElementById('trxid').value;
+            
+            // WhatsApp মেসেজ তৈরি
+            const whatsappMessage = `ডিপোজিট রিকোয়েস্ট:\nপরিমাণ: ${amount} টাকা\nপেমেন্ট মেথড: ${method}\nআমার নম্বর: ${sender}\nট্রানজেকশন আইডি: ${trxid}`;
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappUrl = `https://wa.me/8801339221633?text=${encodedMessage}`;
+            
+            // WhatsApp এ রিডাইরেক্ট
+            window.open(whatsappUrl, '_blank');
+            
+            // ফর্ম রিসেট
+            depositForm.reset();
+            depositContainer.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // অ্যালার্ট মেসেজ
+            alert('আপনার ডিপোজিট রিকোয়েস্ট সাবমিট হয়েছে। WhatsApp এ ট্রানজেকশন আইডি কনফার্ম করুন।');
+        });
+        
+        // অর্ডার সিস্টেম
+        const orderModal = document.getElementById('orderModal');
+        const closeOrder = document.getElementById('closeOrder');
+        const orderForm = document.getElementById('orderForm');
+        const buyButtons = document.querySelectorAll('.buy-btn');
+        const packageRadios = document.querySelectorAll('.package-radio');
+        
+        let selectedService = '';
+        let selectedAmount = '';
+        let selectedPrice = '';
+        
+        // প্যাকেজ সিলেক্ট করা হলে
+        packageRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if(this.checked) {
+                    const serviceCard = this.closest('.service-card');
+                    const buyBtn = serviceCard.querySelector('.buy-btn');
+                    
+                    selectedService = this.dataset.service;
+                    selectedAmount = this.dataset.amount;
+                    selectedPrice = this.dataset.price;
+                    
+                    buyBtn.dataset.service = selectedService;
+                    buyBtn.dataset.amount = selectedAmount;
+                    buyBtn.dataset.price = selectedPrice;
+                }
+            });
+        });
+        
+        // অর্ডার বাটনে ক্লিক করলে
+        buyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const service = this.dataset.service;
+                const amount = this.dataset.amount;
+                const price = this.dataset.price;
+                
+                // চেক করুন প্যাকেজ সিলেক্ট করা হয়েছে কিনা
+                const radio = this.closest('.service-card').querySelector('.package-radio:checked');
+                if(!radio) {
+                    alert('দয়া করে একটি প্যাকেজ সিলেক্ট করুন');
+                    return;
+                }
+                
+                selectedService = service;
+                selectedAmount = amount;
+                selectedPrice = price;
+                
+                // মডালে তথ্য আপডেট করুন
+                document.getElementById('serviceName').textContent = `সার্ভিস: ${service}`;
+                document.getElementById('packageAmount').textContent = `পরিমাণ: ${amount} ${service.includes('ফলোয়ার') ? 'ফলোয়ার' : service.includes('ভিউ') ? 'ভিউ' : service.includes('সাবস্ক্রাইবার') ? 'সাবস্ক্রাইবার' : ''}`;
+                document.getElementById('packagePrice').textContent = `দাম: ${price} টাকা`;
+                document.getElementById('totalPrice').textContent = price;
+                
+                // মডাল দেখান
+                orderModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        closeOrder.addEventListener('click', () => {
+            orderModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const link = document.getElementById('customerLink').value;
+            
+            // WhatsApp মেসেজ তৈরি
+            const whatsappMessage = `নতুন অর্ডার:\n\nসার্ভিস: ${selectedService}\nপরিমাণ: ${selectedAmount}\nদাম: ${selectedPrice} টাকা\n\nগ্রাহকের নাম: ${name}\nমোবাইল নম্বর: ${phone}\nলিংক/ডিটেইলস: ${link}`;
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappUrl = `https://wa.me/8801339221633?text=${encodedMessage}`;
+            
+            // WhatsApp এ রিডাইরেক্ট
+            window.open(whatsappUrl, '_blank');
+            
+            // ফর্ম রিসেট
+            orderForm.reset();
+            orderModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // অ্যালার্ট মেসেজ
+            alert('আপনার অর্ডার সাবমিট হয়েছে। WhatsApp এ পেমেন্ট কনফার্মেশন পাঠান।');
+        });
+        
+        // URL হ্যাশ অনুযায়ী স্ক্রোল
+        window.addEventListener('load', () => {
+            if (window.location.hash) {
+                const target = document.querySelector(window.location.hash);
+                if (target) {
+                    setTimeout(() => {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }, 500);
+                }
+            }
+        });
+    </script>
+</body>
+                              </html>
